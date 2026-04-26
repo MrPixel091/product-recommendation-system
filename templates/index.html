@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Recommender</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        .result-box { margin-top: 20px; padding: 20px; border: 1px solid #ddd; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Sentiment-Based Recommendation System</h1>
+    <form action="/predict" method="post">
+        <input type="text" name="username" placeholder="Enter Username (e.g. joshua)" required>
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    {% if products %}
+        <div class="result-box">
+            <h3>Top 5 Recommended Products for {{ user }}:</h3>
+            <ul>
+                {% for p in products %}
+                    <li>{{ p }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
